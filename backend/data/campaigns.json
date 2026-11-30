@@ -1,0 +1,53 @@
+{
+  "_note": "SAMPLE campaign data for the assignment (dates, discounts, prices are invented). Replace with real clinic offers before real-world use.",
+  "campaigns": [
+    {
+      "id": 1,
+      "title": "Free Dental Check-up Camp",
+      "message": "🦷 *Free Dental Check-up Camp*\n\nJoin us at Srishti Dental Clinic, Madhapur this Sunday, 13 December 2026, 11:00 AM to 5:00 PM.\n\nIncludes a free oral examination with Dr. A. Manasa, a gum health check and personalised advice. Limited slots, so reserve yours today.\n\nInterested?",
+      "details": {
+        "offer": "Free dental check-up camp",
+        "date": "Sunday, 13 December 2026",
+        "time": "11:00 AM to 5:00 PM",
+        "location": "Srishti Dental Clinic, 1st Floor, K.R.B. House, Road No. 9, Kakatiya Hills, Madhapur, Hyderabad - 500 081",
+        "doctor": "Dr. A. Manasa",
+        "included": ["Free oral examination", "Gum health check", "Personalised advice on next steps"],
+        "not_included": "Treatments after the check-up (X-rays, cleaning, fillings etc.) are charged separately; the clinic explains costs after the exam.",
+        "slots": "Limited slots between 11:00 AM and 5:00 PM; confirmed by the clinic team on WhatsApp/phone",
+        "price": "Free",
+        "validity": "Only on 13 December 2026",
+        "eligibility": "Open to all ages, including children"
+      }
+    },
+    {
+      "id": 2,
+      "title": "Teeth Whitening Festive Offer",
+      "message": "✨ *Teeth Whitening Festive Offer*\n\nGet a brighter smile for the festive season! In-office teeth whitening at *20% off* with Dr. A. Manasa.\n\nOffer price: *₹4,999* (regular price explained at consultation).\nValid till 31 December 2026.\n\nInterested?",
+      "details": {
+        "offer": "20% off in-office teeth whitening",
+        "discount": "20% off",
+        "offer_price": "₹4,999 (sample festive price for in-office whitening)",
+        "validity": "Till 31 December 2026",
+        "terms": ["Appointment required", "Suitability is checked at a short consultation first", "Cannot be combined with other offers", "Take-home whitening kit is not part of this offer"],
+        "process": "In-office whitening: gel activated with a special light, about one hour, immediate results",
+        "doctor": "Dr. A. Manasa",
+        "eligibility": "Adults with suitable teeth and gums, confirmed at consultation"
+      }
+    },
+    {
+      "id": 3,
+      "title": "Braces and Aligners Consultation",
+      "message": "😁 *Braces & Aligners Consultation*\n\nStraighter teeth start with a plan. Book a *free consultation* with Dr. A. Manasa to explore braces and Invisalign clear aligners.\n\nEasy EMI options available. Free consultation valid till 31 January 2027.\n\nInterested?",
+      "details": {
+        "offer": "Free consultation for braces and Invisalign (clear aligners)",
+        "consultation_price": "Free",
+        "validity": "Till 31 January 2027",
+        "emi": "EMI options are available; plan details and eligibility are shared at the consultation",
+        "doctor": "Dr. A. Manasa",
+        "what_happens": "Consultation with X-rays and digital images for braces; digital scans for Invisalign; treatment plan and cost explained",
+        "note": "Treatment cost is discussed at the consultation and depends on the case and type of braces/aligners. Braces usually take around 12 months or longer; Invisalign total duration is not published.",
+        "eligibility": "Open to teens and adults"
+      }
+    }
+  ]
+}
