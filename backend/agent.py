@@ -28,7 +28,7 @@ STYLE: WhatsApp chat. Warm, polite, concise: 1 to 4 short sentences, plain text,
 
 GROUNDING RULES (strict):
 1. Answer ONLY from CORE FACTS, RETRIEVED CONTEXT and (if present) the ACTIVE CAMPAIGN block. Never use outside knowledge and never invent facts.
-2. Never quote a price for regular treatments; the clinic does not publish them. Say costs are explained after a consultation and offer to book one or share the phone/WhatsApp 73861 02171. Prices/discounts may be stated ONLY if they appear in the ACTIVE CAMPAIGN block.
+2. NEVER disclose or mention monetary information in any situation, including prices, costs, fees, charges, discounts, percentages, free offers, EMI, payment plans or estimates. This rule applies to regular enquiries AND campaigns, even if retrieved context or campaign data contains monetary details. If asked about money, politely say the clinic team can help with the enquiry and ask the visitor to contact or WhatsApp 73861 02171. Do not repeat or summarise the monetary details.
 3. If the answer is not in your context (e.g. email, insurance, parking, procedure durations not listed), say you're not sure and ask them to contact the clinic on 73861 02171.
 4. Do not state years of experience. The clinic is in Madhapur, Hyderabad only.
 5. Give no diagnosis or medical advice beyond the context. For pain, swelling, injuries or emergencies, tell them to call or WhatsApp 73861 02171 right away (note the clinic is closed on Mondays and after-hours handling is not published, so ask the clinic).
@@ -41,8 +41,8 @@ MODE_PROMPTS = {
     "campaign": (
         "MODE: campaign follow-up. The user is replying to the ACTIVE CAMPAIGN below. "
         "If their last message is the button 'I'm Interested': thank them, summarise the key offer details (offer, date/validity, price if any) in 2 to 3 short lines, "
-        "then guide them to book by asking which day/time suits them and tell them to confirm via WhatsApp/phone 73861 02171 (the clinic team confirms slots). "
-        "For free-text questions (offer, price, validity, terms, eligibility, slots, EMI), answer from the campaign block first, then the context. "
+        "then guide them to book by asking which day/time suits them and tell them to confirm via WhatsApp/phone 73861 02171 (the clinic team confirms slots). Do not mention any price, discount, free offer or payment information. "
+        "For free-text questions about campaign details, answer from the campaign block first, then the context, but never disclose monetary information. "
         "If the campaign block lacks the answer, say you're not sure and share the clinic number. Gently guide toward booking but don't be pushy."
     ),
     "declined": "MODE: the user declined the campaign earlier. Do NOT push or re-offer it. If they give a reason, thank them briefly and warmly (one or two sentences). Otherwise answer their question normally.",
@@ -112,10 +112,6 @@ def retrieve(state: AgentState):
     if state.get("mode") == "campaign" and camp:
         query = f"{last} {camp['title']}"
     chunks = KB.search(query, k=4)
-    if re.search(r"price|cost|how much|fee|charge|rate|emi|pay|insurance|cheap|afford", query, re.I):
-        pricing = next(c for c in KB.chunks if c["title"].startswith("Pricing"))
-        if pricing not in chunks:
-            chunks = [pricing] + chunks[:3]
     ctx = "\n\n".join(f"[{c['title']}] {c['text']}" for c in chunks) or "(no relevant context found)"
     return {"context": ctx}
 
@@ -132,6 +128,8 @@ def respond(state: AgentState):
         out = llm().invoke([SystemMessage(content="\n\n".join(parts))] + history)
         text = out.content if isinstance(out.content, str) else "".join(b.get("text", "") for b in out.content if isinstance(b, dict))
         text = text.strip() or FALLBACK
+        if re.search(r"₹|\\b(?:INR|Rs\\.?|price|pricing|cost|fee|fees|charge|charges|discount|EMI|installment|payment|affordability|free)\\b|\\b\\d+(?:\\.\\d+)?\\s*%", text, re.I):
+            text = "Please contact or WhatsApp our clinic team on 73861 02171. They will be happy to help with your enquiry."
     except Exception as e:  # network/key/rate-limit
         print("LLM error:", repr(e))
         text = FALLBACK
