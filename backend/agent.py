@@ -40,7 +40,7 @@ MODE_PROMPTS = {
     "business": "MODE: general enquiry. Answer the visitor's question from the context. When natural, offer to help book a consultation.",
     "campaign": (
         "MODE: campaign follow-up. The user is replying to the ACTIVE CAMPAIGN below. "
-        "If their last message is the button 'I'm Interested': thank them, summarise the key offer details (offer, date/validity, price if any) in 2 to 3 short lines, "
+        "If their last message is the button 'I'm Interested': thank them, summarise the relevant campaign details (what it is, date/validity) in 2 to 3 short lines, "
         "then guide them to book by asking which day/time suits them and tell them to confirm via WhatsApp/phone 73861 02171 (the clinic team confirms slots). Do not mention any price, discount, free offer or payment information. "
         "For free-text questions about campaign details, answer from the campaign block first, then the context, but never disclose monetary information. "
         "If the campaign block lacks the answer, say you're not sure and share the clinic number. Gently guide toward booking but don't be pushy."
@@ -128,7 +128,7 @@ def respond(state: AgentState):
         out = llm().invoke([SystemMessage(content="\n\n".join(parts))] + history)
         text = out.content if isinstance(out.content, str) else "".join(b.get("text", "") for b in out.content if isinstance(b, dict))
         text = text.strip() or FALLBACK
-        if re.search(r"₹|\\b(?:INR|Rs\\.?|price|pricing|cost|fee|fees|charge|charges|discount|EMI|installment|payment|affordability|free)\\b|\\b\\d+(?:\\.\\d+)?\\s*%", text, re.I):
+        if re.search(r"₹|\b(?:INR|Rs\\.?|price|pricing|cost|fee|fees|charge|charges|discount|EMI|installment|payment|affordability|free)\b|\b\\d+(?:\\.\\d+)?\\s*%", text, re.I):
             text = "Please contact or WhatsApp our clinic team on 73861 02171. They will be happy to help with your enquiry."
     except Exception as e:  # network/key/rate-limit
         print("LLM error:", repr(e))
