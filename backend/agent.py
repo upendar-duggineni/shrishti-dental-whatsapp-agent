@@ -71,7 +71,6 @@ def llm():
     if _llm is None:
         _llm = ChatAnthropic(
             model=os.getenv("ANTHROPIC_MODEL", "claude-haiku-5-5"),
-            temperature=0.2,
             max_tokens=500,
         )
     return _llm
