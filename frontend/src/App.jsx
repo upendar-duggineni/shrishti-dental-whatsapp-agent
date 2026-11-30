@@ -143,8 +143,14 @@ function ClinicWebsite({ onOpen }) {
                 <div><strong>Care that puts you first</strong><small>Personalized plans. Friendly people.</small></div>
               </div>
             </div>
-            <div className="hero-art hero-photo" aria-label="Srishti Dental clinic reception">
-              <img className="clinic-hero-image" src="/clinic.png" alt="Srishti Dental Clinic reception" />
+            <div className="hero-art hero-illustration" aria-label="A welcoming dental care illustration">
+              <div className="hero-illustration-card">
+                <span className="hero-illustration-spark">✳</span>
+                <div className="hero-tooth">✧</div>
+                <span className="hero-illustration-label">YOUR SMILE, OUR PRIORITY</span>
+                <strong>Thoughtful care.<br /><em>Confident smiles.</em></strong>
+                <span className="hero-illustration-sub">Personalized dental care in Madhapur</span>
+              </div>
               <div className="hero-note"><span>✧</span><div><strong>One-on-one attention</strong><small>Care shaped around you</small></div></div>
             </div>
           </div>
@@ -181,8 +187,11 @@ function ClinicWebsite({ onOpen }) {
         <section className="doctor-section" id="doctor">
           <div className="site-container doctor-layout">
             <div className="doctor-art">
-              <div className="doctor-frame"><img className="doctor-photo" src="/docter%20image.png" alt="Dr. A. Manasa at Srishti Dental Clinic" /></div>
-              <div className="doctor-caption"><span>MEET YOUR DENTIST</span><strong>Care with a personal touch.</strong></div>
+              <div className="doctor-frame doctor-illustration">
+                <div className="doctor-monogram"><strong>S</strong><span>SRISHTI DENTAL</span></div>
+                <span className="doctor-illustration-star">✳</span>
+              </div>
+              <div className="doctor-caption"><span>MEET YOUR DENTIST</span><strong>Dr. A. Manasa · Founder</strong></div>
             </div>
             <div className="doctor-copy">
               <div className="eyebrow"><span /> MEET OUR SPECIALIST</div>
