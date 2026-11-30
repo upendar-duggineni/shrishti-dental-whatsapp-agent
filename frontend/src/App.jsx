@@ -93,7 +93,15 @@ export default function App() {
       </aside>
 
       {open && (
-        <WhatsAppChat messages={messages} typing={typing} onSend={onSend} onButton={onButton} onClose={() => setOpen(false)} />
+        <div className="chat-overlay">
+          <WhatsAppChat
+            messages={messages}
+            typing={typing}
+            onSend={onSend}
+            onButton={onButton}
+            onClose={() => setOpen(false)}
+          />
+        </div>
       )}
       {!open && (
         <button className="fab" onClick={() => setOpen(true)} aria-label="Chat with us on WhatsApp"><Whatsapp /></button>
