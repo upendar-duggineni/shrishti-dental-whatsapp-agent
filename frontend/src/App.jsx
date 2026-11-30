@@ -10,8 +10,8 @@ const WELCOME = {
   text: "Hi 👋 Welcome to *Srishti Dental Clinic*, Madhapur!\nAsk me about our treatments, timings, location or how to book.",
 };
 const FALLBACK_CAMPAIGNS = [
-  { id: 1, title: "Free Dental Check-up Camp" },
-  { id: 2, title: "Teeth Whitening Festive Offer" },
+  { id: 1, title: "Dental Check-up Camp" },
+  { id: 2, title: "Teeth Whitening Consultation" },
   { id: 3, title: "Braces and Aligners Consultation" },
 ];
 
