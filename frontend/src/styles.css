@@ -128,3 +128,5 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
   .chat-overlay { padding:0;background:transparent;backdrop-filter:none; }.phone { width:100%;max-width:none;height:100dvh;border-radius:0;padding-top:env(safe-area-inset-top,0px);background:#efeae2; }.wa-head { padding-top:calc(9px + env(safe-area-inset-top,0px)); }.wallpaper { padding:12px 10px; }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; }.typing i { animation:none; } *,*::before,*::after { transition:none!important; } }
+
+.demo-tools[open] { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 0; }
