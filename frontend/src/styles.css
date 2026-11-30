@@ -143,3 +143,54 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
   .doctor-frame { min-height:330px; }
   .doctor-photo { min-height:330px; }
 }
+
+
+/* Image-free hero and dentist panels: no external image assets required. */
+.hero-art.hero-illustration {
+  min-height: 460px;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.hero-illustration-card {
+  width: min(100%, 510px);
+  min-height: 430px;
+  border-radius: 4px;
+  background: radial-gradient(circle at 50% 35%, #fffefa 0 8%, transparent 8.5%),
+    linear-gradient(145deg, #dceadf, #c6dbcc 58%, #edf2e8);
+  box-shadow: 0 22px 65px rgba(34,75,57,.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 35px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-illustration-card::before,
+.hero-illustration-card::after {
+  content: "";
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  border: 1px solid rgba(22,75,67,.13);
+  border-radius: 50%;
+}
+.hero-illustration-card::after { width: 440px; height: 440px; }
+.hero-illustration-spark { position:absolute; top:35px; right:48px; color:#b48d54; font-size:30px; }
+.hero-tooth { z-index:1; width:112px; height:112px; display:grid; place-items:center; border-radius:50%; background:#fffefa; color:var(--forest); font-size:64px; box-shadow:0 12px 35px rgba(34,75,57,.1); }
+.hero-illustration-label { z-index:1; margin-top:25px; color:#718579; font-size:9px; font-weight:700; letter-spacing:.18em; }
+.hero-illustration-card strong { z-index:1; margin-top:12px; color:var(--forest-deep); font:500 clamp(25px,3vw,37px)/1.2 'Playfair Display',Georgia,serif; }
+.hero-illustration-card strong em { color:#7e9f88; font-weight:500; }
+.hero-illustration-sub { z-index:1; margin-top:12px; color:#66746d; font-size:11px; }
+.doctor-frame.doctor-illustration { min-height:400px; background:linear-gradient(145deg,#dceadf,#b8cfbd); }
+.doctor-frame.doctor-illustration::before,
+.doctor-frame.doctor-illustration::after { display:block; }
+.doctor-frame.doctor-illustration .doctor-monogram { position:relative; }
+.doctor-illustration-star { position:absolute; right:22%; top:18%; z-index:2; color:#b48d54; font-size:28px; }
+@media (max-width:650px) {
+  .hero-art.hero-illustration { height:auto; min-height:0; margin:24px 0 16px; }
+  .hero-illustration-card { min-height:350px; padding:25px; }
+  .doctor-frame.doctor-illustration { min-height:330px; }
+}
