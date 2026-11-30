@@ -143,18 +143,8 @@ function ClinicWebsite({ onOpen }) {
                 <div><strong>Care that puts you first</strong><small>Personalized plans. Friendly people.</small></div>
               </div>
             </div>
-            <div className="hero-art" aria-label="Illustration representing a healthy smile">
-              <div className="art-backdrop" />
-              <div className="art-spark spark-a">✳</div><div className="art-spark spark-b">✦</div><div className="art-spark spark-c">·</div>
-              <div className="smile-card">
-                <div className="smile-topline"><span>SRISHTI DENTAL</span><span>✳</span></div>
-                <div className="smile-illustration">
-                  <div className="face-halo" />
-                  <div className="smile-face"><div className="face-eye eye-left" /><div className="face-eye eye-right" /><div className="cheek cheek-left" /><div className="cheek cheek-right" /><div className="nose" /><div className="smile-mouth"><div className="teeth" /></div></div>
-                  <span className="floating-star star-left">✦</span><span className="floating-star star-right">✳</span>
-                </div>
-                <div className="smile-caption"><strong>Your smile matters.</strong><small>We’re here to help it shine.</small></div>
-              </div>
+            <div className="hero-art hero-photo" aria-label="Srishti Dental clinic reception">
+              <img className="clinic-hero-image" src="/clinic.png" alt="Srishti Dental Clinic reception" />
               <div className="hero-note"><span>✧</span><div><strong>One-on-one attention</strong><small>Care shaped around you</small></div></div>
             </div>
           </div>
@@ -191,7 +181,7 @@ function ClinicWebsite({ onOpen }) {
         <section className="doctor-section" id="doctor">
           <div className="site-container doctor-layout">
             <div className="doctor-art">
-              <div className="doctor-frame"><div className="doctor-monogram">Dr.<br /><strong>AM</strong></div><div className="doctor-stamp">SRISHTI<br />DENTAL <span>✳</span></div></div>
+              <div className="doctor-frame"><img className="doctor-photo" src="/docter%20image.png" alt="Dr. A. Manasa at Srishti Dental Clinic" /></div>
               <div className="doctor-caption"><span>MEET YOUR DENTIST</span><strong>Care with a personal touch.</strong></div>
             </div>
             <div className="doctor-copy">
