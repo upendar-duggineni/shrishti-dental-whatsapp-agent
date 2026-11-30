@@ -128,7 +128,7 @@ def respond(state: AgentState):
         out = llm().invoke([SystemMessage(content="\n\n".join(parts))] + history)
         text = out.content if isinstance(out.content, str) else "".join(b.get("text", "") for b in out.content if isinstance(b, dict))
         text = text.strip() or FALLBACK
-        if re.search(r"₹|\b(?:INR|Rs\\.?|price|pricing|cost|fee|fees|charge|charges|discount|EMI|installment|payment|affordability|free)\b|\b\\d+(?:\\.\\d+)?\\s*%", text, re.I):
+        if re.search(r"₹|\b(?:INR|Rs\.?|price|pricing|cost|fee|fees|charge|charges|discount|EMI|installment|payment|affordability|free)\b|\b\d+(?:\.\d+)?\s*%", text, re.I):
             text = "Please contact or WhatsApp our clinic team on 73861 02171. They will be happy to help with your enquiry."
     except Exception as e:  # network/key/rate-limit
         print("LLM error:", repr(e))
